@@ -925,21 +925,30 @@
 			"source-layer": "island",
 			"minzoom": 0,
 			"layout": { "visibility": "visible" },
-			"paint": { "fill-color": "#fff", "fill-opacity": 1 }
+			"paint": { "fill-color": "rgb(12,12,12)", "fill-opacity": 1 }
 		},
 		{
 			"id": "island-hoppo-name",
 			"type": "symbol",
 			"source": "hoppo",
 			"source-layer": "island",
+			"minzoom": 7,
 			"layout": {
+				"text-anchor": { "base": 1, "stops": [[0, "left"], [8, "center"]] },
 				"text-field": "{name}",
-				"text-size": { "stops": [[10, 14], [15, 24]] }
+				"text-font": ["Noto Sans Regular"],
+				"text-justify": "left",
+				"text-offset": [0.5, 0.2],
+				"text-size": 14,
+				"text-transform": "uppercase",
+				"visibility": "visible"
 			},
 			"paint": {
-				"text-color": "#333",
-				"text-halo-color": "rgba(255, 255, 255, 0.8)",
-				"text-halo-width": 1.2
+				"icon-opacity": 0.7,
+				"text-color": "rgba(169, 169, 169, 1)",
+				"text-halo-blur": 1,
+				"text-halo-color": "rgba(0,0,0,0.7)",
+				"text-halo-width": 1
 			}
 		},
 		{
@@ -950,7 +959,7 @@
 			"source-layer": "island",
 			"minzoom": 0,
 			"layout": { "visibility": "visible" },
-			"paint": { "fill-color": "#fff", "fill-opacity": 1 }
+			"paint": { "fill-color": "rgb(12,12,12)", "fill-opacity": 1 }
 		},
 		{
 			"id": "island-takeshima-name",
@@ -958,13 +967,21 @@
 			"source": "takeshima",
 			"source-layer": "island",
 			"layout": {
+				"text-anchor": { "base": 1, "stops": [[0, "left"], [8, "center"]] },
 				"text-field": "{name}",
-				"text-size": { "stops": [[10, 14], [15, 24]] }
+				"text-font": ["Noto Sans Regular"],
+				"text-justify": "left",
+				"text-offset": [0.5, 0.2],
+				"text-size": 14,
+				"text-transform": "uppercase",
+				"visibility": "visible"
 			},
 			"paint": {
-				"text-color": "#333",
-				"text-halo-color": "rgba(255, 255, 255, 0.8)",
-				"text-halo-width": 1.2
+				"icon-opacity": 0.7,
+				"text-color": "rgba(169, 169, 169, 1)",
+				"text-halo-blur": 1,
+				"text-halo-color": "rgba(0,0,0,0.7)",
+				"text-halo-width": 1
 			}
 		},
 		{
@@ -972,15 +989,23 @@
 			"type": "symbol",
 			"source": "takeshima",
 			"source-layer": "island_poi",
+			"minzoom": 7,
 			"layout": {
+				"text-anchor": { "base": 1, "stops": [[0, "left"], [8, "center"]] },
 				"text-field": "{name}",
 				"text-font": ["Noto Sans Regular"],
-				"text-size": { "stops": [[10, 14], [15, 24]] }
+				"text-justify": "left",
+				"text-offset": [0.5, 0.2],
+				"text-size": 14,
+				"text-transform": "uppercase",
+				"visibility": "visible"
 			},
 			"paint": {
-				"text-color": "#333",
-				"text-halo-color": "rgba(255, 255, 255, 0.8)",
-				"text-halo-width": 1.2
+				"icon-opacity": 0.7,
+				"text-color": "rgba(169, 169, 169, 1)",
+				"text-halo-blur": 1,
+				"text-halo-color": "rgba(0,0,0,0.7)",
+				"text-halo-width": 1
 			}
 		}
 	],
