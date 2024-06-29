@@ -1,5 +1,5 @@
 // Use maputnik to style https://maplibre.org/maputnik/
-import style from '@/style.json';
+import style from "@/style.json";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
@@ -14,7 +14,7 @@ import {
 export default function Home() {
 	const [viewState, setViewState] = useState<Partial<ViewState>>({
 		longitude: 139.25332664050575,
-		latitude:  36.40122352836117,
+		latitude: 36.40122352836117,
 		zoom: 5,
 	});
 

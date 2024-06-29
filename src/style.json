@@ -25,7 +25,7 @@
 	"sources": {
 		"openmaptiles": {
 			"type": "vector",
-			"url": "pmtiles://https://tile.openstreetmap.jp/static/planet.pmtiles",
+			"url": "pmtiles://https://stg.tiles.xwire.dev/planet.pmtiles",
 			"attribution": "<a href=\"https://www.openmaptiles.org/\" target=\"_blank\">&copy; OpenMapTiles</a> <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap contributors</a>"
 		},
 		"takeshima": {
@@ -608,7 +608,7 @@
 			"layout": {
 				"symbol-placement": "line",
 				"symbol-spacing": 350,
-				"text-field": "{name:latin} {name:nonlatin}",
+				"text-field": "{name:nonlatin}",
 				"text-font": ["Noto Sans Regular"],
 				"text-max-angle": 30,
 				"text-pitch-alignment": "viewport",
@@ -653,18 +653,23 @@
 			"type": "line",
 			"source": "openmaptiles",
 			"source-layer": "boundary",
-			"minzoom": 2,
 			"filter": [
 				"all",
-				[">=", "admin_level", 3],
+				[">=", "admin_level", 4],
 				["<=", "admin_level", 8],
 				["!=", "maritime", 1]
 			],
-			"layout": { "line-join": "round", "visibility": "visible" },
+			"layout": {
+				"line-join": "round",
+				"visibility": "visible"
+			},
 			"paint": {
 				"line-color": "rgba(82, 82, 82, 1)",
 				"line-dasharray": [3, 1, 1, 1],
-				"line-width": { "base": 1.2, "stops": [[4, 0.4], [5, 1], [12, 2]] }
+				"line-width": {
+					"base": 1.2,
+					"stops": [[4, 0.4], [5, 1], [12, 2]]
+				}
 			}
 		},
 		{
@@ -772,32 +777,69 @@
 			}
 		},
 		{
-			"id": "place_city",
+			"id": "place-other",
 			"type": "symbol",
-			"metadata": { "mapbox:group": "101da9f13b64a08fa4b6ac1168e89e5f" },
+			"metadata": {
+				"mapbox:group": "1444849242106.713"
+			},
 			"source": "openmaptiles",
 			"source-layer": "place",
-			"maxzoom": 14,
 			"filter": [
-				"all",
-				["==", "$type", "Point"],
-				["in", "class", "city", "town", "village"]
+				"!in",
+				"class",
+				"city",
+				"town",
+				"village",
+				"country",
+				"continent"
 			],
 			"layout": {
-				"icon-image": { "base": 1, "stops": [[0, "circle-11"], [9, ""]] },
-				"icon-size": 0.4,
-				"text-anchor": { "base": 1, "stops": [[0, "left"], [8, "center"]] },
+				"text-anchor": "center",
 				"text-field": "{name:nonlatin}",
 				"text-font": ["Noto Sans Regular"],
-				"text-justify": "left",
-				"text-offset": [0.5, 0.2],
-				"text-size": 14,
+				"text-justify": "center",
+				"text-offset": [0.5, 0],
+				"text-size": 10,
 				"text-transform": "uppercase",
 				"visibility": "visible"
 			},
 			"paint": {
-				"icon-opacity": 0.7,
-				"text-color": "rgba(169, 169, 169, 1)",
+				"text-color": "rgb(101,101,101)",
+				"text-halo-blur": 1,
+				"text-halo-color": "rgba(0,0,0,0.7)",
+				"text-halo-width": 1
+			}
+		},
+		{
+			"id": "poi-railway",
+			"type": "symbol",
+			"source": "openmaptiles",
+			"source-layer": "poi",
+			"minzoom": 13,
+			"filter": [
+				"all",
+				["==", "$type", "Point"],
+				["has", "name"],
+				["==", "class", "railway"],
+				["==", "subclass", "station"]
+			],
+			"layout": {
+				"icon-allow-overlap": false,
+				"icon-ignore-placement": false,
+				"icon-optional": false,
+				"text-allow-overlap": false,
+				"text-anchor": "top",
+				"text-field": "{name}",
+				"text-font": ["migu2m-regular"],
+				"text-ignore-placement": false,
+				"text-max-width": 9,
+				"text-offset": [0, 0.6],
+				"text-optional": true,
+				"text-padding": 2,
+				"text-size": 12
+			},
+			"paint": {
+				"text-color": "rgb(101,101,101)",
 				"text-halo-blur": 1,
 				"text-halo-color": "rgba(0,0,0,0.7)",
 				"text-halo-width": 1
