@@ -1,12 +1,12 @@
 // Use maputnik to style https://maplibre.org/maputnik/
-import style from "@/style.json";
+import mapStyle from "@/style.json";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
 	Map as MapLibre,
-	NavigationControl,
+	MapRef,
 	type MapStyle,
 	type ViewState,
 } from "react-map-gl/maplibre";
@@ -18,11 +18,10 @@ export default function Home() {
 		zoom: 5,
 	});
 
-	const [mapStyle, setMapStyle] = useState<MapStyle>();
+	const mapRef = useRef<MapRef>(null);
 	useEffect(() => {
 		const protocol = new Protocol();
 		maplibregl.addProtocol("pmtiles", protocol.tile);
-		setMapStyle(style as MapStyle);
 		return () => {
 			maplibregl.removeProtocol("pmtiles");
 		};
@@ -34,11 +33,19 @@ export default function Home() {
 				{...viewState}
 				onMove={(evt) => setViewState(evt.viewState)}
 				mapLib={maplibregl}
-				mapStyle={mapStyle}
+				mapStyle={mapStyle as MapStyle}
 				style={{ width: "100%", height: "100%" }}
-			>
-				<NavigationControl position="top-left" />
-			</MapLibre>
+				attributionControl={false}
+				ref={mapRef}
+				onLoad={() => {
+					mapRef?.current?.addControl(
+						new maplibregl.AttributionControl({
+							compact: true,
+							customAttribution: "asaf",
+						}),
+					);
+				}}
+			/>
 		</main>
 	);
 }
